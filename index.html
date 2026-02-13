@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine with you</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#7b1e3a;
+  --pink:#f8c8dc;
+  --cream:#fff4e6;
+  --dark:#3a1f28;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,var(--cream),#ffe3ec);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+section{
+  min-height:100vh;
+  padding:80px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+  position:relative;
+  z-index:2;
+}
+section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+h1,h2{
+  font-family:'Playfair Display',serif;
+  margin-bottom:20px;
+}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:var(--maroon);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:16px;
+}
+button:hover{
+  background:#a8325c;
+  transform:scale(1.05);
+}
+.hero{
+  background:linear-gradient(135deg,var(--maroon),#a8325c);
+  color:white;
+  opacity:1 !important;
+  transform:none !important;
+}
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  max-width:600px;
+  margin:20px;
+  transition:0.5s;
+}
+.card:hover{
+  transform:translateY(-10px);
+}
+.small-note{
+  font-size:14px;
+  margin-top:10px;
+  opacity:0.7;
+}
+.hidden-section{
+  display:none;
+}
+#surprise{
+  display:none;
+  background:linear-gradient(135deg,#a8325c,var(--maroon));
+  color:white;
+}
+.heart{
+  font-size:40px;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);} 
+  50%{transform:scale(1.2);} 
+}
+.fade-text{
+  opacity:0;
+  animation:fadeIn 2s forwards;
+}
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+footer{
+  padding:30px;
+  text-align:center;
+  background:#f5c6d6;
+  display:none;
+}
+.music-control{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:white;
+  padding:1px 2px;
+  border-radius:30px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  font-size:14px;
+  z-index:3;
+}
+
+/* TAMBAHAN FOTO BULAT */
+.profile-pic{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  margin-bottom:15px;
+}
+
+/* LOVE PER SECTION */
+.section-love{
+  font-size:26px;
+  margin-bottom:15px;
+  animation:beat 1.5s infinite;
+}
+
+/* LOVE JATUH */
+.falling-hearts{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+.falling-hearts span{
+  position:absolute;
+  color:#ff4d6d;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh);opacity:1;}
+  100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* ============================= */
+/* RESPONSIVE TAMBAHAN */
+/* ============================= */
+
+@media (max-width: 1024px){
+  section{
+    padding:60px 15px;
+  }
+
+  .card{
+    max-width:90%;
+  }
+}
+
+@media (max-width: 768px){
+
+  h1{
+    font-size:28px;
+  }
+
+  h2{
+    font-size:22px;
+  }
+
+  p{
+    font-size:14px;
+  }
+
+  button{
+    padding:10px 20px;
+    font-size:14px;
+  }
+
+  .profile-pic{
+    width:110px;
+    height:110px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  .music-control{
+    bottom:15px;
+    right:15px;
+    font-size:12px;
+  }
+
+}
+
+@media (max-width: 480px){
+
+  h1{
+    font-size:22px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+
+  p{
+    font-size:13px;
+  }
+
+  .profile-pic{
+    width:90px;
+    height:90px;
+  }
+
+  button{
+    padding:8px 16px;
+    font-size:13px;
+  }
+
+  .card{
+    margin:10px;
+    padding:15px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOVE JATUH -->
+<div class="falling-hearts" id="hearts"></div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="WhatsApp Audio 2026-02-13 at 18.52.32.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="music-control">
+  <button onclick="toggleMusic()">🎵
+  </button>
+</div>
+
+<section class="hero">
+  <h1>Hai kamu...</h1>
+  <p class="fade-text">Aku bikin sesuatu kecil. Tapi isinya... besar banget.</p>
+  <p class="fade-text" style="animation-delay:1s">Kalau kamu siap, masuk pelan-pelan ya. Ini ruang kecil yang cuma buat kamu 🤍</p>
+  <br>
+  <button onclick="openGift()">Buka Hadiahnya</button>
+</section>
+
+<!-- Semua section berikutnya tersembunyi dulu -->
+<section class="hidden-section">
+  <h2>Cerita Kita</h2>
+  <div class="card">
+    <p>Happy Valentine, sayang…
+Aku nggak tahu harus mulai dari mana, karena setiap kali ngomongin kamu, hatiku selalu penuh. Kadang aku mikir… dari sekian banyak kemungkinan di dunia ini, kenapa harus kamu yang dipertemukan sama aku? Dan kenapa rasanya begitu tepat?
+Sebelum kamu datang, aku terbiasa jalan sendiri. Terbiasa menyimpan semuanya sendiri. Terbiasa terlihat kuat padahal sebenarnya capek. Tapi kamu hadir pelan-pelan… nggak maksa, nggak banyak janji, cuma ada. Dan tanpa aku sadar, kamu jadi rumah yang bahkan nggak pernah aku tahu aku butuhkan.</p>
+  </div>
+</section>
+
+<section class="hidden-section">
+  <h2>Takut</h2>
+  <div class="card">
+    <p>Kamu tahu nggak? Ada banyak malam di mana aku merasa takut kehilangan kamu. Bukan karena aku posesif. Tapi karena aku sadar, orang sebaik kamu nggak gampang ditemukan dua kali. Kamu menerima aku dengan semua kurangku. Dengan masa laluku. Dengan luka yang mungkin bahkan belum sepenuhnya sembuh dan </p>
+    <p class="small-note">Dan iya... aku juga suka banget senyum kamu. Itu bahaya.</p>
+  </div>
+</section>
+
+<section class="hidden-section">
+  <h2>Momen Sederhana</h2>
+  <div class="card">
+    <p>Setiap hari setiap saat aku slalu berdoa dan bersekutu dengan tuhan apaaa benerrr jalan yang aku ambil ini bagus untuk aku bisaaa ngerasainnn rasanyaaa dicintai dengan hebat,tapi sampai sekarang Tuhan belum jawab dan aku rasaa tuhan gaakan pernah jawab karnaa dia mungkin tahu ini adalah momen sederhana yang aku nanti nantikan, apalagi momen dimana kitaa ketemu disitu aku sadar dengan setiap keindahan yang ada di diri kamu ANJAYYYYY BOSSSS ga pernah terbayang aku bisa dapatin kamu sekarang ini</p>
+  </div>
+</section>
+
+<section class="hidden-section">
+  <h2>Hmm... ada sesuatu di bawah sini</h2>
+  <button onclick="showSurprise()">Tombol Rahasia 🤫</button>
+</section>
+
+<section id="surprise">
+  <h2>Untuk Kamu, yang Sangat Berarti</h2>
+  <div class="card" style="background:rgba(255,255,255,0.1);box-shadow:none;">
+    <p>Kalau suatu hari nanti kita diuji lebih berat dari sekarang, aku harap kamu ingat satu hal: aku nggak pernah main-main soal kamu. Perasaanku nggak setengah-setengah. Aku benar-benar ingin bertumbuh, berjuang, dan melangkah jauh bareng kamu.
+Valentine ini mungkin cuma satu hari dalam setahun. Tapi rasa syukurku punya kamu itu setiap hari. Dan kalau suatu saat aku harus memilih lagi, dari awal pun aku tetap akan memilih kamu.
+Aku sayang kamu. Bukan karena kamu sempurna, tapi karena bersama kamu, aku merasa paling utuh 
+Mungkin ini aja yang bisa aku sampaikan dari hatiku buat kamu sayangggku cintaku duniaku semestaku AOWKAOWK tetap cintai aku terus dengan hebat🤍✨</p>
+    <div class="heart">❤</div>
+  </div>
+</section>
+
+<footer id="footer">
+  Dibuat dengan hati, khusus untuk kamu. Selamat Hari Valentine 🤍
+</footer>
+
+<script>
+function openGift(){
+  const hero = document.querySelector('.hero');
+  const hiddenSections = document.querySelectorAll('.hidden-section');
+  const music = document.getElementById('bgMusic');
+
+  hero.style.transition = 'opacity 1.5s ease';
+  hero.style.opacity = '0';
+
+  setTimeout(()=>{
+    hero.style.display = 'none';
+    music.play();
+
+    function smoothScrollTo(element){
+      const targetPosition = element.offsetTop;
+      const startPosition = window.pageYOffset;
+      const distance = targetPosition - startPosition;
+      const duration = 2000;
+      let start = null;
+
+      function animation(currentTime){
+        if(start === null) start = currentTime;
+        const timeElapsed = currentTime - start;
+        const run = ease(timeElapsed, startPosition, distance, duration);
+        window.scrollTo(0, run);
+        if(timeElapsed < duration) requestAnimationFrame(animation);
+      }
+
+      function ease(t, b, c, d){
+        t /= d/2;
+        if(t < 1) return c/2*t*t + b;
+        t--;
+        return -c/2 * (t*(t-2) - 1) + b;
+      }
+
+      requestAnimationFrame(animation);
+    }
+
+    let delay = 0;
+    hiddenSections.forEach((sec)=>{
+      setTimeout(()=>{
+        sec.style.display='flex';
+        setTimeout(()=>{sec.classList.add('visible');},100);
+        smoothScrollTo(sec);
+      }, delay);
+      delay += 3000;
+    });
+
+    setTimeout(()=>{
+      document.getElementById('footer').style.display='block';
+    }, delay);
+
+  }, 1500);
+}
+
+function showSurprise(){
+  const surprise = document.getElementById('surprise');
+  surprise.style.display='flex';
+  setTimeout(()=>{surprise.classList.add('visible');},100);
+  surprise.scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMusic(){
+  const music = document.getElementById('bgMusic');
+  if(music.paused){
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+
+// Scroll animation
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      sec.classList.add("visible");
+    }
+  });
+});
+
+
+// =====================
+// TAMBAHAN TANPA MERUSAK
+// =====================
+
+// Auto tambah foto & love
+const photos = [
+  "img/foto1.jpeg",
+  "img/foto2.jpeg",
+  "img/foto3.jpeg",
+  "img/foto4.jpeg",
+  "img/foto5.jpeg",
+  "img/foto6.jpeg"
+];
+
+document.querySelectorAll("section").forEach((sec, index)=>{
+  const img = document.createElement("img");
+
+  // pakai foto sesuai urutan section
+  img.src = photos[index % photos.length];
+  img.className = "profile-pic";
+
+  sec.prepend(img);
+
+  const love = document.createElement("div");
+  love.className = "section-love";
+  love.innerHTML = "❤";
+  sec.insertBefore(love, sec.children[1]);
+});
+
+// Love jatuh
+const heartContainer=document.getElementById('hearts');
+function createHeart(){
+  const heart=document.createElement('span');
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.animationDuration=(3+Math.random()*5)+"s";
+  heartContainer.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
